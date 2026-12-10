@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Md viewer
+GenericName=Markdown Viewer
+Comment=View and edit Markdown files
+Exec=md-viewer %F
+Icon=text-markdown
+Terminal=false
+Categories=Office;Utility;TextEditor;
+MimeType=text/markdown;text/x-markdown;
+StartupWMClass=md-viewer

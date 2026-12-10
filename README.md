@@ -4,7 +4,7 @@
 
 A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 
-**Latest release: [1.0.0](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0)**
+**Latest release: [1.2.0](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.2.0)**
 
 ![Md viewer: Markdown source next to its live preview, over a translucent window](docs/screenshots/preview.png)
 
@@ -46,8 +46,8 @@ back to [pipx](https://pipx.pypa.io), which fetches the Python dependencies from
 - `./install.sh --pipx`: use pipx even where the distribution's packages would do
 - `./install.sh --no-deps`: install nothing system-wide, for when the dependencies are already there
 
-Without cloning, `pipx install md_viewer-1.0.0-py3-none-any.whl` installs the wheel attached to the
-[1.0.0 release](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0), without a desktop entry.
+Without cloning, `pipx install md_viewer-1.2.0-py3-none-any.whl` installs the wheel attached to the
+[1.2.0 release](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.2.0), without a desktop entry.
 
 ## Use
 

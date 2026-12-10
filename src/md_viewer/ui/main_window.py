@@ -7,6 +7,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QAction, QActionGroup, QKeySequence, QPainter
 from PyQt6.QtWidgets import QApplication, QFileDialog, QMainWindow, QMessageBox, QSplitter
 
+from .. import __version__
 from ..document import Document
 from ..renderer import code_css, render_markdown
 from ..settings import AppSettings, SettingsModel, ViewMode
@@ -18,6 +19,8 @@ from .settings_dialog import SettingsDialog
 log = logging.getLogger(__name__)
 
 APP_NAME = "Md viewer"
+AUTHOR = "sidneicjr28"
+AUTHOR_URL = f"https://github.com/{AUTHOR}"
 FILE_FILTER = "Markdown (*.md *.markdown *.mdown *.mkd);;All files (*)"
 RENDER_DELAY_MS = 150
 
@@ -144,8 +147,12 @@ class MainWindow(QMainWindow):
                      lambda: SettingsDialog(self._settings, self).exec())
 
         help_menu = bar.addMenu("&Help")
-        self._action(help_menu, f"&About {APP_NAME}", None, lambda: QMessageBox.about(
-            self, APP_NAME, f"<b>{APP_NAME}</b><br>A light Markdown viewer and editor."))
+        self._action(help_menu, f"&About {APP_NAME}", None, self._about)
+
+    def _about(self) -> None:
+        QMessageBox.about(self, f"About {APP_NAME}", (
+            f"<b>{APP_NAME}</b> {__version__}<br>A light Markdown viewer and editor.<br><br>"
+            f"By <a href='{AUTHOR_URL}'>@{AUTHOR}</a>"))
 
     def _action(self, menu, text, shortcut, slot) -> QAction:
         action = menu.addAction(text)

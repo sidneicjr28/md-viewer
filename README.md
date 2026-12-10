@@ -4,6 +4,8 @@
 
 A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 
+**Latest release: [1.0.0](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0)**
+
 - GitHub-style preview: tables, task lists, syntax-highlighted code, table of contents anchors
 - Three layouts: preview, editor + preview, editor (`Ctrl+1` / `Ctrl+2` / `Ctrl+3`, `Ctrl+E` toggles the editor)
 - Live preview while typing, with the preview following the editor's scroll position
@@ -28,7 +30,9 @@ Then, from this folder:
 ```
 
 This puts a `md-viewer` launcher in `~/.local/bin`, adds a desktop entry and makes Md viewer the default
-app for Markdown files. On other distributions, `pipx install .` installs it with its Python dependencies.
+app for Markdown files. On other distributions, `pipx install .` installs it with its Python dependencies, or install
+the wheel attached to the [1.0.0 release](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0):
+`pipx install md_viewer-1.0.0-py3-none-any.whl`.
 
 ## Use
 

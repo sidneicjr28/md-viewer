@@ -221,8 +221,12 @@ class MainWindow(QMainWindow):
         return self._write(None)
 
     def _save_as(self) -> bool:
-        name, _ = QFileDialog.getSaveFileName(self, "Save as", str(self._start_dir() / self._document.title), FILE_FILTER)
-        return bool(name) and self._write(Path(name))
+        suggested = self._start_dir() / (self._document.path.name if self._document.path else "Untitled.md")
+        name, _ = QFileDialog.getSaveFileName(self, "Save as", str(suggested), FILE_FILTER)
+        if not name:
+            return False
+        path = Path(name)
+        return self._write(path if path.suffix else path.with_suffix(".md"))
 
     def _write(self, path: Path | None) -> bool:
         try:

@@ -16,7 +16,8 @@ A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 - Translucent window: pick a black, white or system tint and its opacity, or no background at all
 - Reloads the file when another program changes it, unless you have unsaved edits
 - Export to HTML or PDF
-- Native menu bar, so it shows in the KDE Plasma global menu
+- Native menu bar: it shows in the KDE Plasma global menu when there is one, otherwise in the window (GNOME and
+  others), where it can be hidden and brought back with `Ctrl+M`
 - Relative images and links resolve against the file's folder; other `.md` links open in a new window
 
 ## Install
@@ -59,6 +60,9 @@ md-viewer README.md notes.md   # one window per file
 
 Settings live under **Settings → Configure Md viewer…** (`Ctrl+,`). Changes apply live; Cancel reverts them.
 Blur behind the window comes from your compositor, if it provides one.
+
+Without a global menu, the menu bar sits in the window. Untick **Show menu bar** in the settings, or press `Ctrl+M`, to
+hide it; `Ctrl+M` brings it back, and every shortcut keeps working while it is hidden.
 
 ## Develop
 

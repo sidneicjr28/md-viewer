@@ -1,7 +1,7 @@
 from dataclasses import replace
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QFormLayout, QSlider, QSpinBox
+from PyQt6.QtWidgets import QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QSlider, QSpinBox
 
 from ..settings import AppSettings, SettingsModel, Tint, ViewMode
 
@@ -17,7 +17,7 @@ _MODE_LABELS = {ViewMode.PREVIEW: "Preview", ViewMode.SPLIT: "Editor + preview",
 class SettingsDialog(QDialog):
     """Edits settings live; Cancel rolls back to what was there when it opened."""
 
-    def __init__(self, model: SettingsModel, parent=None):
+    def __init__(self, model: SettingsModel, menu_bar_in_window: bool = True, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Settings")
         self._model = model
@@ -27,19 +27,24 @@ class SettingsDialog(QDialog):
         self._opacity = QSlider(Qt.Orientation.Horizontal, minimum=0, maximum=100, value=self._original.opacity)
         self._font = QSpinBox(minimum=8, maximum=40, value=self._original.font_size, suffix=" px")
         self._mode = self._combo(_MODE_LABELS, self._original.view_mode)
+        self._menu_bar = QCheckBox("Show menu bar (Ctrl+M toggles it)", checked=self._original.show_menu_bar)
+        if not menu_bar_in_window:
+            self._menu_bar.setEnabled(False)
+            self._menu_bar.setToolTip("The menu is shown in your desktop's global menu")
 
         form = QFormLayout(self)
         form.addRow("Background", self._tint)
         form.addRow("Opacity", self._opacity)
         form.addRow("Preview font size", self._font)
         form.addRow("Open files in", self._mode)
+        form.addRow("Menu", self._menu_bar)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         form.addRow(buttons)
 
         for signal in (self._tint.currentIndexChanged, self._opacity.valueChanged,
-                       self._font.valueChanged, self._mode.currentIndexChanged):
+                       self._font.valueChanged, self._mode.currentIndexChanged, self._menu_bar.toggled):
             signal.connect(self._on_edit)
         self._sync_enabled()
 
@@ -61,7 +66,8 @@ class SettingsDialog(QDialog):
 
     def _settings(self) -> AppSettings:
         return replace(self._original, tint=self._tint.currentData(), opacity=self._opacity.value(),
-                       font_size=self._font.value(), view_mode=self._mode.currentData())
+                       font_size=self._font.value(), view_mode=self._mode.currentData(),
+                       show_menu_bar=self._menu_bar.isChecked())
 
     def _on_edit(self) -> None:
         self._sync_enabled()

@@ -47,6 +47,7 @@ class MainWindow(QMainWindow):
         self.resize(1100, 800)
 
         self._mode_actions: dict[ViewMode, QAction] = {}
+        self._menu_bar_action: QAction | None = None
         self._build_menus()
         self._connect()
         self._apply_settings(settings.current)
@@ -105,6 +106,7 @@ class MainWindow(QMainWindow):
     def _build_menus(self) -> None:
         bar = self.menuBar()
         bar.setNativeMenuBar(True)  # exported to the Plasma global menu when one is present
+        in_window = not bar.isNativeMenuBar()  # False only when a global menu took it
 
         file = bar.addMenu("&File")
         self._action(file, "&New", QKeySequence.StandardKey.New, lambda: self._open_window(None))
@@ -141,10 +143,14 @@ class MainWindow(QMainWindow):
         view.addSeparator()
         self._action(view, "Zoom &In", QKeySequence.StandardKey.ZoomIn, lambda: self._zoom(+1))
         self._action(view, "Zoom &Out", QKeySequence.StandardKey.ZoomOut, lambda: self._zoom(-1))
+        if in_window:
+            view.addSeparator()
+            self._menu_bar_action = self._action(view, "Show &Menu Bar", "Ctrl+M", self._toggle_menu_bar)
+            self._menu_bar_action.setCheckable(True)
 
         settings = bar.addMenu("&Settings")
         self._action(settings, "&Configure Md viewer…", QKeySequence.StandardKey.Preferences,
-                     lambda: SettingsDialog(self._settings, self).exec())
+                     lambda: SettingsDialog(self._settings, in_window, self).exec())
 
         help_menu = bar.addMenu("&Help")
         self._action(help_menu, f"&About {APP_NAME}", None, self._about)
@@ -159,6 +165,7 @@ class MainWindow(QMainWindow):
         if shortcut is not None:
             action.setShortcut(QKeySequence(shortcut))
         action.triggered.connect(slot)
+        self.addAction(action)  # keeps the shortcut working while the menu bar is hidden
         return action
 
     # ------------------------------------------------------------------ behaviour
@@ -167,7 +174,14 @@ class MainWindow(QMainWindow):
         self._theme = build_theme(settings, self.palette())
         self._preview.set_css(self._theme.css(settings.font_size))
         self._editor.apply_theme(self._theme, settings.font_size)
+        if self._menu_bar_action is not None:
+            self.menuBar().setVisible(settings.show_menu_bar)
+            self._menu_bar_action.setChecked(settings.show_menu_bar)
         self.update()
+
+    def _toggle_menu_bar(self) -> None:
+        current = self._settings.current
+        self._settings.commit(replace(current, show_menu_bar=not current.show_menu_bar))
 
     def _render(self) -> None:
         self._preview.set_body(render_markdown(self._editor.toPlainText()))

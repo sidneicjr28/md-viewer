@@ -23,10 +23,22 @@ class AppSettings:
     opacity: int = 100  # percent; 0 = fully transparent background
     view_mode: ViewMode = ViewMode.PREVIEW
     font_size: int = 15
+    show_menu_bar: bool = True  # ignored when the desktop provides a global menu
 
     def __post_init__(self):
         object.__setattr__(self, "opacity", max(0, min(100, int(self.opacity))))
         object.__setattr__(self, "font_size", max(8, min(40, int(self.font_size))))
+
+
+def _parse_bool(raw) -> bool:
+    # QSettings hands booleans back as "true"/"false" strings from INI files, and bool("false") is True.
+    if isinstance(raw, bool):
+        return raw
+    if str(raw).lower() in ("true", "1"):
+        return True
+    if str(raw).lower() in ("false", "0"):
+        return False
+    raise ValueError(raw)
 
 
 class SettingsStore:
@@ -41,7 +53,7 @@ class SettingsStore:
         for f in fields(AppSettings):
             raw = self._qs.value(f.name, getattr(defaults, f.name))
             try:
-                values[f.name] = f.type(raw)
+                values[f.name] = _parse_bool(raw) if f.type is bool else f.type(raw)
             except (ValueError, TypeError):
                 values[f.name] = getattr(defaults, f.name)
         return AppSettings(**values)

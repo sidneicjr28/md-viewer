@@ -10,7 +10,8 @@ def store(tmp_path):
 
 
 def test_round_trip(store):
-    saved = AppSettings(tint=Tint.BLACK, opacity=40, view_mode=ViewMode.SPLIT, font_size=18)
+    saved = AppSettings(tint=Tint.BLACK, opacity=40, view_mode=ViewMode.SPLIT, font_size=18,
+                        show_menu_bar=False)
     store.save(saved)
     assert store.load() == saved
 
@@ -22,6 +23,7 @@ def test_defaults_when_empty(store):
 def test_bad_values_fall_back(store):
     store._qs.setValue("tint", "purple")
     store._qs.setValue("opacity", "lots")
+    store._qs.setValue("show_menu_bar", "maybe")
     assert store.load() == AppSettings()
 
 
@@ -38,3 +40,9 @@ def test_model_preview_emits_but_does_not_save(store):
     assert store.load() == AppSettings()
     model.commit(AppSettings(opacity=10))
     assert store.load().opacity == 10
+
+
+def test_menu_bar_flag_survives_reload_from_disk(tmp_path):
+    path = str(tmp_path / "s.ini")
+    SettingsStore(QSettings(path, QSettings.Format.IniFormat)).save(AppSettings(show_menu_bar=False))
+    assert SettingsStore(QSettings(path, QSettings.Format.IniFormat)).load().show_menu_bar is False

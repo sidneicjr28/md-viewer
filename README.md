@@ -1,5 +1,7 @@
 # Md viewer
 
+<img src="src/md_viewer/resources/md-viewer.svg" alt="" width="128">
+
 A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 
 - GitHub-style preview: tables, task lists, syntax-highlighted code, table of contents anchors

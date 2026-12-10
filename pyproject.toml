@@ -17,5 +17,8 @@ md-viewer = "md_viewer.app:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+md_viewer = ["resources/*.svg"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]

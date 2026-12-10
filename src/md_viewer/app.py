@@ -4,13 +4,14 @@ from pathlib import Path
 
 # QtWebEngine must be imported before the QApplication exists.
 from PyQt6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
-from PyQt6.QtGui import QGuiApplication
+from PyQt6.QtGui import QGuiApplication, QIcon
 from PyQt6.QtWidgets import QApplication
 
 from .settings import SettingsModel, SettingsStore
 from .ui.main_window import APP_NAME, MainWindow
 
 DESKTOP_ID = "md-viewer"
+ICON_FILE = Path(__file__).parent / "resources" / "md-viewer.svg"
 
 
 class Application:
@@ -41,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     qt_app = QApplication(argv)
     qt_app.setApplicationName(DESKTOP_ID)
     qt_app.setApplicationDisplayName(APP_NAME)
+    qt_app.setWindowIcon(QIcon.fromTheme(DESKTOP_ID, QIcon(str(ICON_FILE))))
 
     app = Application()
     paths = [Path(a) for a in argv[1:] if not a.startswith("-")]

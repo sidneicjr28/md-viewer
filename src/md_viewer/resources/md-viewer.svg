@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2f9e"/>
+      <stop offset="0.55" stop-color="#1a1650"/>
+      <stop offset="1" stop-color="#0a0a1f"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.22" cy="0.18" r="0.6">
+      <stop offset="0" stop-color="#ff5fd2" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.9" r="0.55">
+      <stop offset="0" stop-color="#2de2ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#2de2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9d4ff"/>
+    </linearGradient>
+    <linearGradient id="arrow" gradientUnits="userSpaceOnUse" x1="0" y1="392" x2="0" y2="558">
+      <stop offset="0" stop-color="#7cf0ff"/>
+      <stop offset="1" stop-color="#ff7ad9"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g>
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glowA)"/>
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glowB)"/>
+
+    <!-- back sheet: the source text, peeking out behind the rendered page -->
+    <g transform="rotate(-9 512 512)" opacity="0.55">
+      <rect x="272" y="228" width="460" height="580" rx="56" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
+      <g fill="#ffffff" opacity="0.6" font-family="JetBrains Mono, monospace" font-weight="700" font-size="54">
+        <text x="312" y="310">#</text>
+      </g>
+    </g>
+
+    <!-- front sheet: frosted glass page -->
+    <rect x="302" y="222" width="460" height="580" rx="56" fill="url(#glass)"/>
+    <rect x="302" y="222" width="460" height="580" rx="56" fill="none" stroke="url(#edge)" stroke-width="5"/>
+
+    <!-- markdown mark: M + down arrow -->
+    <polyline points="372,560 372,392 446,474 520,392 520,560" fill="none" stroke="url(#ink)"
+              stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="url(#arrow)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="642" y1="392" x2="642" y2="548"/>
+      <polyline points="592,506 642,558 692,506"/>
+    </g>
+
+    <!-- rendered paragraph lines -->
+    <g fill="#ffffff">
+      <rect x="362" y="626" width="340" height="20" rx="10" opacity="0.55"/>
+      <rect x="362" y="672" width="280" height="20" rx="10" opacity="0.4"/>
+      <rect x="362" y="718" width="196" height="20" rx="10" opacity="0.28"/>
+    </g>
+
+    <!-- top sheen -->
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#sheen)"/>
+  </g>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+</svg>

@@ -12,7 +12,8 @@ cat > "$bin" <<SH
 PYTHONPATH="$repo/src\${PYTHONPATH:+:\$PYTHONPATH}" exec python3 -m md_viewer "\$@"
 SH
 chmod +x "$bin"
-install -m644 "$repo/data/md-viewer.desktop" "$apps/md-viewer.desktop"
+# Absolute Exec: desktop sessions often lack ~/.local/bin in PATH, so menus could not find a bare name.
+sed "s|^Exec=md-viewer|Exec=$bin|" "$repo/data/md-viewer.desktop" > "$apps/md-viewer.desktop"
 install -Dm644 "$repo/src/md_viewer/resources/md-viewer.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/md-viewer.svg"
 gtk-update-icon-cache -q "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
 update-desktop-database "$apps" 2>/dev/null || true

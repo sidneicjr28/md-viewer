@@ -21,10 +21,19 @@ A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 
 ## Install
 
-Arch Linux dependencies:
+Md viewer needs Python 3.11 or newer. It runs on any desktop (KDE Plasma, GNOME, …), on Wayland or X11.
+
+Install the dependencies from your distribution:
 
 ```sh
+# Arch Linux, Manjaro
 sudo pacman -S --needed python-pyqt6 python-pyqt6-webengine python-markdown python-pygments
+
+# Debian 13+, Ubuntu 24.04+
+sudo apt install python3-pyqt6 python3-pyqt6.qtwebengine python3-markdown python3-pygments
+
+# Fedora
+sudo dnf install python3-pyqt6 python3-pyqt6-webengine python3-markdown python3-pygments
 ```
 
 Then, from this folder:
@@ -34,9 +43,13 @@ Then, from this folder:
 ```
 
 This puts a `md-viewer` launcher in `~/.local/bin`, adds a desktop entry and makes Md viewer the default
-app for Markdown files. On other distributions, `pipx install .` installs it with its Python dependencies, or install
+app for Markdown files.
+
+On other distributions, or if your distribution's packages are too old, use [pipx](https://pipx.pypa.io), which
+installs the Python dependencies from PyPI: `pipx install .` from this folder (add `--python python3.11` where the
+system Python is older, as on Ubuntu 22.04), or
 the wheel attached to the [1.0.0 release](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0):
-`pipx install md_viewer-1.0.0-py3-none-any.whl`.
+`pipx install md_viewer-1.0.0-py3-none-any.whl`. The pipx route adds no desktop entry.
 
 ## Use
 

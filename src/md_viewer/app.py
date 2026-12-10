@@ -7,7 +7,7 @@ from PyQt6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
 from PyQt6.QtGui import QGuiApplication, QIcon
 from PyQt6.QtWidgets import QApplication
 
-from .settings import SettingsModel, SettingsStore
+from .settings import SettingsModel, SettingsStore, ViewMode
 from .ui.main_window import APP_NAME, MainWindow
 
 DESKTOP_ID = "md-viewer"
@@ -23,7 +23,9 @@ class Application:
 
     def open_window(self, path: Path | None = None) -> None:
         window = MainWindow(self._settings, self.open_window)
-        if path is not None and not window.open_path(path):
+        if path is None:
+            window.set_view_mode(ViewMode.EDIT)  # a new document starts blank, ready to type
+        elif not window.open_path(path):
             window.deleteLater()
             return
         window.destroyed.connect(lambda: self._windows.remove(window))

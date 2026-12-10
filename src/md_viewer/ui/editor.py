@@ -62,6 +62,7 @@ class Editor(QPlainTextEdit):
         self.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
         self.setTabStopDistance(self.fontMetrics().horizontalAdvance(" ") * 4)
         self._highlighter = MarkdownHighlighter(self.document(), dark=True)
+        self.setPlaceholderText("Start writing Markdown…")
 
     def apply_theme(self, theme: Theme, font_size: int) -> None:
         font = self.font()

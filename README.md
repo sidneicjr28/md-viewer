@@ -24,33 +24,29 @@ A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 
 Md viewer needs Python 3.11 or newer. It runs on any desktop (KDE Plasma, GNOME, …), on Wayland or X11.
 
-Install the dependencies from your distribution:
-
-```sh
-# Arch Linux, Manjaro
-sudo pacman -S --needed python-pyqt6 python-pyqt6-webengine python-markdown python-pygments
-
-# Debian 13+, Ubuntu 24.04+
-sudo apt install python3-pyqt6 python3-pyqt6.qtwebengine python3-markdown python3-pygments
-
-# Fedora
-sudo dnf install python3-pyqt6 python3-pyqt6-webengine python3-markdown python3-pygments
-```
-
-Then, from this folder:
+From this folder:
 
 ```sh
 ./install.sh
 ```
 
-This puts a `md-viewer` launcher in `~/.local/bin`, adds a desktop entry and makes Md viewer the default
-app for Markdown files.
+The script installs the dependencies with your distribution's package manager (it asks for your password), puts a
+`md-viewer` launcher in `~/.local/bin`, adds a desktop entry and makes Md viewer the default app for Markdown files.
 
-On other distributions, or if your distribution's packages are too old, use [pipx](https://pipx.pypa.io), which
-installs the Python dependencies from PyPI: `pipx install .` from this folder (add `--python python3.11` where the
-system Python is older, as on Ubuntu 22.04), or
-the wheel attached to the [1.0.0 release](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0):
-`pipx install md_viewer-1.0.0-py3-none-any.whl`. The pipx route adds no desktop entry.
+| Distribution | Packages it installs |
+|---|---|
+| Arch Linux, Manjaro, other Arch derivatives | `python-pyqt6 python-pyqt6-webengine python-markdown python-pygments` |
+| Debian 13+, Ubuntu 24.04+, Linux Mint, Pop!_OS | `python3-pyqt6 python3-pyqt6.qtwebengine python3-markdown python3-pygments` |
+| Fedora and derivatives | `python3-pyqt6 python3-pyqt6-webengine python3-markdown python3-pygments` |
+
+On any other distribution, or when those packages are missing or too old (Ubuntu 22.04 ships Python 3.10), it falls
+back to [pipx](https://pipx.pypa.io), which fetches the Python dependencies from PyPI; install pipx first. Options:
+
+- `./install.sh --pipx`: use pipx even where the distribution's packages would do
+- `./install.sh --no-deps`: install nothing system-wide, for when the dependencies are already there
+
+Without cloning, `pipx install md_viewer-1.0.0-py3-none-any.whl` installs the wheel attached to the
+[1.0.0 release](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0), without a desktop entry.
 
 ## Use
 

@@ -13,9 +13,10 @@ A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 - GitHub-style preview: tables, task lists, syntax-highlighted code, table of contents anchors
 - Three layouts: preview, editor + preview, editor (`Ctrl+1` / `Ctrl+2` / `Ctrl+3`, `Ctrl+E` toggles the editor)
 - Live preview while typing, with the preview following the editor's scroll position
-- Translucent window: pick a black, white or system tint and its opacity, or no background at all
-- Reloads the file when another program changes it, unless you have unsaved edits
+- Translucent window: pick a background color (system, black, white, grays, navy, green, purple, sepia or any
+  custom color) and its opacity, or no background at all
 - Export to HTML or PDF
+- Reloads the file when another program changes it, unless you have unsaved edits
 - Native menu bar: it shows in the KDE Plasma global menu when there is one, otherwise in the window (GNOME and
   others), where it can be hidden and brought back with `Ctrl+M`
 - Relative images and links resolve against the file's folder; other `.md` links open in a new window

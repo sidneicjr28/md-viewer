@@ -11,7 +11,7 @@ def store(tmp_path):
 
 def test_round_trip(store):
     saved = AppSettings(tint=Tint.BLACK, opacity=40, view_mode=ViewMode.SPLIT, font_size=18,
-                        show_menu_bar=False)
+                        show_menu_bar=False, custom_color="#123456")
     store.save(saved)
     assert store.load() == saved
 
@@ -21,9 +21,10 @@ def test_defaults_when_empty(store):
 
 
 def test_bad_values_fall_back(store):
-    store._qs.setValue("tint", "purple")
+    store._qs.setValue("tint", "plaid")
     store._qs.setValue("opacity", "lots")
     store._qs.setValue("show_menu_bar", "maybe")
+    store._qs.setValue("custom_color", "blackish")
     assert store.load() == AppSettings()
 
 

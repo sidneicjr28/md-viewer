@@ -1,3 +1,4 @@
+import re
 from dataclasses import asdict, dataclass, fields
 from enum import Enum
 
@@ -8,6 +9,13 @@ class Tint(str, Enum):
     SYSTEM = "system"
     BLACK = "black"
     WHITE = "white"
+    DARK_GRAY = "dark_gray"
+    LIGHT_GRAY = "light_gray"
+    NAVY = "navy"
+    GREEN = "green"
+    PURPLE = "purple"
+    SEPIA = "sepia"
+    CUSTOM = "custom"
     NONE = "none"
 
 
@@ -24,10 +32,19 @@ class AppSettings:
     view_mode: ViewMode = ViewMode.PREVIEW
     font_size: int = 15
     show_menu_bar: bool = True  # ignored when the desktop provides a global menu
+    custom_color: str = "#1e1e2e"  # background when tint is CUSTOM
 
     def __post_init__(self):
         object.__setattr__(self, "opacity", max(0, min(100, int(self.opacity))))
         object.__setattr__(self, "font_size", max(8, min(40, int(self.font_size))))
+        for name in ("custom_color",):
+            value = str(getattr(self, name)).lower()
+            if not _HEX_COLOR.fullmatch(value):
+                value = next(f.default for f in fields(self) if f.name == name)
+            object.__setattr__(self, name, value)
+
+
+_HEX_COLOR = re.compile(r"#[0-9a-f]{6}")
 
 
 def _parse_bool(raw) -> bool:

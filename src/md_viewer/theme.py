@@ -21,24 +21,35 @@ class Theme:
         return _CSS.format(scheme=scheme, text=self.text.name(), link=self.link.name(), size=font_size)
 
 
+PRESET_COLORS = {
+    Tint.BLACK: "#000000",
+    Tint.WHITE: "#ffffff",
+    Tint.DARK_GRAY: "#2b2d31",
+    Tint.LIGHT_GRAY: "#e4e6eb",
+    Tint.NAVY: "#14213d",
+    Tint.GREEN: "#1b3a2b",
+    Tint.PURPLE: "#2d1b45",
+    Tint.SEPIA: "#f4ecd8",
+}
+
+
+def _link_for(text: QColor) -> QColor:
+    return QColor("#4493f8" if text.lightness() > 128 else "#0969da")
+
+
 def build_theme(settings: AppSettings, palette: QPalette) -> Theme:
     system_bg = palette.color(QPalette.ColorRole.Base)
-    system_text = palette.color(QPalette.ColorRole.Text)
-    base = {
-        Tint.SYSTEM: system_bg,
-        Tint.BLACK: QColor("#000000"),
-        Tint.WHITE: QColor("#ffffff"),
-        Tint.NONE: QColor(system_bg),
-    }[settings.tint]
-    # With no tint the desktop shows through, so keep the system text color for legibility.
-    text = system_text if settings.tint in (Tint.SYSTEM, Tint.NONE) else QColor(
-        "#e6edf3" if settings.tint is Tint.BLACK else "#1f2328")
-    link = QColor("#4493f8" if text.lightness() > 128 else "#0969da")
+    if settings.tint in (Tint.SYSTEM, Tint.NONE):
+        # With no tint the desktop shows through, so keep the system text color for legibility.
+        base, text = QColor(system_bg), palette.color(QPalette.ColorRole.Text)
+    else:
+        base = QColor(settings.custom_color if settings.tint is Tint.CUSTOM else PRESET_COLORS[settings.tint])
+        text = QColor("#e6edf3" if base.lightness() < 128 else "#1f2328")
 
     background = QColor(base)
     alpha = 0 if settings.tint is Tint.NONE else round(255 * settings.opacity / 100)
     background.setAlpha(alpha)
-    return Theme(background=background, text=text, link=link)
+    return Theme(background=background, text=text, link=_link_for(text))
 
 
 _CSS = """

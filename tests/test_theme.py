@@ -16,3 +16,14 @@ def test_white_tint_is_light():
 
 def test_no_tint_is_fully_transparent():
     assert build_theme(AppSettings(tint=Tint.NONE, opacity=100), QPalette()).background.alpha() == 0
+
+
+def test_custom_color_picks_readable_text():
+    assert build_theme(AppSettings(tint=Tint.CUSTOM, custom_color="#102030"), QPalette()).is_dark
+    assert not build_theme(AppSettings(tint=Tint.CUSTOM, custom_color="#f0f0e0"), QPalette()).is_dark
+
+
+def test_every_preset_has_a_color():
+    for tint in Tint:
+        build_theme(AppSettings(tint=tint), QPalette())
+

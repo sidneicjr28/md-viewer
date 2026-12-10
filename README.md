@@ -1,0 +1,61 @@
+# Md viewer
+
+A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
+
+- GitHub-style preview: tables, task lists, syntax-highlighted code, table of contents anchors
+- Three layouts: preview, editor + preview, editor (`Ctrl+1` / `Ctrl+2` / `Ctrl+3`, `Ctrl+E` toggles the editor)
+- Live preview while typing, with the preview following the editor's scroll position
+- Translucent window: pick a black, white or system tint and its opacity, or no background at all
+- Reloads the file when another program changes it, unless you have unsaved edits
+- Export to HTML or PDF
+- Native menu bar, so it shows in the KDE Plasma global menu
+- Relative images and links resolve against the file's folder; other `.md` links open in a new window
+
+## Install
+
+Arch Linux dependencies:
+
+```sh
+sudo pacman -S --needed python-pyqt6 python-pyqt6-webengine python-markdown python-pygments
+```
+
+Then, from this folder:
+
+```sh
+./install.sh
+```
+
+This puts a `md-viewer` launcher in `~/.local/bin`, adds a desktop entry and makes Md viewer the default
+app for Markdown files. On other distributions, `pipx install .` installs it with its Python dependencies.
+
+## Use
+
+```sh
+md-viewer README.md notes.md   # one window per file
+```
+
+Settings live under **Settings → Configure Md viewer…** (`Ctrl+,`). Changes apply live; Cancel reverts them.
+Blur behind the window comes from your compositor, if it provides one.
+
+## Develop
+
+```sh
+python -m pytest
+PYTHONPATH=src python -m md_viewer FILE.md
+```
+
+| Module | Responsibility |
+|---|---|
+| `renderer.py` | Markdown to HTML, no Qt |
+| `settings.py` | Settings values, persistence and change notification |
+| `theme.py` | Settings + system palette to colors and CSS |
+| `document.py` | File path, saved state, external changes |
+| `ui/editor.py` | Plain-text editor with Markdown highlighting |
+| `ui/preview.py` | Web view that updates in place and routes links |
+| `ui/settings_dialog.py` | Live settings editor |
+| `ui/main_window.py` | Menus and wiring between the pieces |
+| `app.py` | Entry point; owns settings and windows |
+
+## License
+
+MIT

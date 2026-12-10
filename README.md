@@ -6,6 +6,10 @@ A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 
 **Latest release: [1.0.0](https://github.com/sidneicjr28/md-viewer/releases/tag/v1.0.0)**
 
+![Md viewer: Markdown source next to its live preview, over a translucent window](docs/screenshots/preview.png)
+
+![Settings dialog: background tint, opacity, font size and default layout](docs/screenshots/settings.png)
+
 - GitHub-style preview: tables, task lists, syntax-highlighted code, table of contents anchors
 - Three layouts: preview, editor + preview, editor (`Ctrl+1` / `Ctrl+2` / `Ctrl+3`, `Ctrl+E` toggles the editor)
 - Live preview while typing, with the preview following the editor's scroll position

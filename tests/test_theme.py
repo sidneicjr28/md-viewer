@@ -27,3 +27,7 @@ def test_every_preset_has_a_color():
     for tint in Tint:
         build_theme(AppSettings(tint=tint), QPalette())
 
+
+def test_pdf_text_is_black_by_default_even_on_dark_backgrounds():
+    css = build_theme(AppSettings(tint=Tint.BLACK), QPalette()).css(15)
+    assert "@media print" in css and "color:#000000" in css.split("@media print")[1]

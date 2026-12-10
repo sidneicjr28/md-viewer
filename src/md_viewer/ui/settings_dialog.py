@@ -61,6 +61,7 @@ class SettingsDialog(QDialog):
 
         self._tint = self._combo(_TINT_LABELS, self._original.tint)
         self._custom = ColorButton(self._original.custom_color, "Background color")
+        self._pdf_text = ColorButton(self._original.pdf_text_color, "PDF text color")
         self._opacity = QSlider(Qt.Orientation.Horizontal, minimum=0, maximum=100, value=self._original.opacity)
         self._font = QSpinBox(minimum=8, maximum=40, value=self._original.font_size, suffix=" px")
         self._mode = self._combo(_MODE_LABELS, self._original.view_mode)
@@ -76,6 +77,7 @@ class SettingsDialog(QDialog):
         form.addRow("Preview font size", self._font)
         form.addRow("Open files in", self._mode)
         form.addRow("Menu", self._menu_bar)
+        form.addRow("PDF text color", self._pdf_text)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
@@ -83,7 +85,7 @@ class SettingsDialog(QDialog):
 
         for signal in (self._tint.currentIndexChanged, self._opacity.valueChanged,
                        self._font.valueChanged, self._mode.currentIndexChanged, self._menu_bar.toggled,
-                       self._custom.color_changed):
+                       self._custom.color_changed, self._pdf_text.color_changed):
             signal.connect(self._on_edit)
         self._sync_enabled()
 
@@ -106,7 +108,8 @@ class SettingsDialog(QDialog):
     def _settings(self) -> AppSettings:
         return replace(self._original, tint=self._tint.currentData(), opacity=self._opacity.value(),
                        font_size=self._font.value(), view_mode=self._mode.currentData(),
-                       show_menu_bar=self._menu_bar.isChecked(), custom_color=self._custom.color)
+                       show_menu_bar=self._menu_bar.isChecked(), custom_color=self._custom.color,
+                       pdf_text_color=self._pdf_text.color)
 
     def _on_edit(self) -> None:
         self._sync_enabled()

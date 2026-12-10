@@ -11,6 +11,7 @@ class Theme:
     background: QColor  # alpha carries the configured opacity
     text: QColor
     link: QColor
+    print_text: QColor  # body text in exported PDFs
 
     @property
     def is_dark(self) -> bool:
@@ -18,7 +19,8 @@ class Theme:
 
     def css(self, font_size: int) -> str:
         scheme = "dark" if self.is_dark else "light"
-        return _CSS.format(scheme=scheme, text=self.text.name(), link=self.link.name(), size=font_size)
+        return _CSS.format(scheme=scheme, text=self.text.name(), link=self.link.name(), size=font_size,
+                           print_text=self.print_text.name(), print_link=_link_for(self.print_text).name())
 
 
 PRESET_COLORS = {
@@ -49,7 +51,7 @@ def build_theme(settings: AppSettings, palette: QPalette) -> Theme:
     background = QColor(base)
     alpha = 0 if settings.tint is Tint.NONE else round(255 * settings.opacity / 100)
     background.setAlpha(alpha)
-    return Theme(background=background, text=text, link=_link_for(text))
+    return Theme(background=background, text=text, link=_link_for(text), print_text=QColor(settings.pdf_text_color))
 
 
 _CSS = """
@@ -67,4 +69,9 @@ code {{ font-family: "JetBrains Mono", "Fira Code", monospace; font-size: .9em;
 pre code {{ background:none; padding:0; }}
 pre {{ background:#0d1117; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow:auto; font-size:13px; line-height:1.45; }}
 li.task {{ list-style:none; margin-left:-1.4em; }}
+@media print {{
+  :root {{ color-scheme: light; }}
+  html, body {{ color:{print_text}; }}
+  a {{ color:{print_link}; }}
+}}
 """

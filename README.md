@@ -15,7 +15,7 @@ A light Markdown viewer and editor for Linux, built with PyQt6 and QtWebEngine.
 - Live preview while typing, with the preview following the editor's scroll position
 - Translucent window: pick a background color (system, black, white, grays, navy, green, purple, sepia or any
   custom color) and its opacity, or no background at all
-- Export to HTML or PDF
+- Export to HTML or PDF; PDFs print black text on white whatever the window looks like (configurable)
 - Reloads the file when another program changes it, unless you have unsaved edits
 - Native menu bar: it shows in the KDE Plasma global menu when there is one, otherwise in the window (GNOME and
   others), where it can be hidden and brought back with `Ctrl+M`

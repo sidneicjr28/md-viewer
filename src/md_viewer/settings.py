@@ -33,11 +33,12 @@ class AppSettings:
     font_size: int = 15
     show_menu_bar: bool = True  # ignored when the desktop provides a global menu
     custom_color: str = "#1e1e2e"  # background when tint is CUSTOM
+    pdf_text_color: str = "#000000"  # PDFs go on white paper, whatever the window looks like
 
     def __post_init__(self):
         object.__setattr__(self, "opacity", max(0, min(100, int(self.opacity))))
         object.__setattr__(self, "font_size", max(8, min(40, int(self.font_size))))
-        for name in ("custom_color",):
+        for name in ("custom_color", "pdf_text_color"):
             value = str(getattr(self, name)).lower()
             if not _HEX_COLOR.fullmatch(value):
                 value = next(f.default for f in fields(self) if f.name == name)
